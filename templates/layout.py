@@ -1,16 +1,153 @@
-"""Shared HTML shell, floating pill chrome, dual-theme <picture>, and 404 page."""
+"""Shared HTML shell, floating pill chrome, dual-theme <picture>, JSON-LD, and 404 page."""
 
 from __future__ import annotations
 
 from html import escape
+import json
 from typing import Any
 
 from .icons import icon
+
+OG_LOCALE_MAP = {
+    "en-US": "en_US",
+    "fr": "fr_FR",
+    "de": "de_DE",
+    "es-MX": "es_MX",
+    "zh-Hans": "zh_CN",
+    "zh-Hant": "zh_TW",
+    "ja": "ja_JP",
+    "ko": "ko_KR",
+}
 
 
 def route(locale: str, page: str, default: str = "en-US") -> str:
     parts = ([locale] if locale != default else []) + ([page] if page != "home" else [])
     return "/" + "/".join(parts) + ("/" if parts else "")
+
+
+def _json_ld_script(payload: dict[str, Any]) -> str:
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{raw}</script>'
+
+
+def _build_json_ld(
+    *,
+    locale: str,
+    languages: list[dict[str, Any]],
+    default_locale: str,
+    copy: dict[str, str],
+    page: str,
+    origin: str,
+    app_store_url: str,
+    support_email: str,
+) -> str:
+    if not origin:
+        return ""
+
+    here_url = f"{origin}{route(locale, page, default_locale)}"
+    home_url = f"{origin}{route(locale, 'home', default_locale)}"
+
+    if page == "home":
+        app_name = copy["title"].split("—")[0].split("|")[0].strip()
+        graph: list[dict[str, Any]] = [
+            {
+                "@type": "WebSite",
+                "@id": f"{origin}/#website",
+                "url": here_url,
+                "name": "LessonFork",
+                "inLanguage": locale,
+            },
+            {
+                "@type": "Person",
+                "@id": f"{origin}/#author",
+                "name": "Peike Luo",
+                "url": f"{origin}/",
+                "email": support_email,
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": f"{origin}/#app",
+                "name": app_name,
+                "alternateName": "LessonFork",
+                "applicationCategory": "EducationalApplication",
+                "applicationSubCategory": "DeveloperApplication",
+                "operatingSystem": "iOS 18.0+, iPadOS 18.0+, macOS 15.0+",
+                "softwareVersion": "1.0.0",
+                "isAccessibleForFree": True,
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                },
+                "downloadUrl": app_store_url,
+                "installUrl": app_store_url,
+                "url": here_url,
+                "image": f"{origin}/assets/media/app-icon-512.png",
+                "screenshot": [
+                    f"{origin}/assets/media/iphone-light.jpg",
+                    f"{origin}/assets/media/ipad-light.jpg",
+                    f"{origin}/assets/media/mac-light.jpg",
+                ],
+                "description": copy["meta_desc"],
+                "featureList": [copy[f"feat_{i}_title"] for i in range(1, 7)],
+                "inLanguage": [item["id"] for item in languages],
+                "author": {"@id": f"{origin}/#author"},
+            },
+        ]
+        return _json_ld_script({"@context": "https://schema.org", "@graph": graph})
+
+    if page == "help":
+        faq_keys = ("import", "notebook", "languages", "updates", "notes")
+        main_entity = [
+            {
+                "@type": "Question",
+                "name": copy[f"faq_{k}_q"],
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": copy[f"faq_{k}_a"],
+                },
+            }
+            for k in faq_keys
+        ]
+        graph = [
+            {
+                "@type": "FAQPage",
+                "@id": f"{here_url}#faq",
+                "url": here_url,
+                "inLanguage": locale,
+                "name": copy["help_title"],
+                "description": copy["help_intro"],
+                "mainEntity": main_entity,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": copy["nav_home"], "item": home_url},
+                    {"@type": "ListItem", "position": 2, "name": copy["nav_help"], "item": here_url},
+                ],
+            },
+        ]
+        return _json_ld_script({"@context": "https://schema.org", "@graph": graph})
+
+    graph = [
+        {
+            "@type": "WebPage",
+            "@id": f"{here_url}#webpage",
+            "url": here_url,
+            "inLanguage": locale,
+            "name": copy["privacy_title"],
+            "description": copy["privacy_intro"],
+            "isPartOf": {"@id": f"{origin}/#website"},
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": copy["nav_home"], "item": home_url},
+                {"@type": "ListItem", "position": 2, "name": copy["nav_privacy"], "item": here_url},
+            ],
+        },
+    ]
+    return _json_ld_script({"@context": "https://schema.org", "@graph": graph})
 
 
 def picture(
@@ -140,6 +277,16 @@ def render_page(
         cta_btn = f'<a class="button primary button-sm" href="{try_href}">{t("cta_try_short")}</a>'
 
     head_meta: list[str] = []
+    if app_store_url:
+        head_meta.append('<meta name="apple-itunes-app" content="app-id=6847926320">')
+
+    og_locale = OG_LOCALE_MAP.get(locale, locale.replace("-", "_"))
+    head_meta.append(f'<meta property="og:locale" content="{og_locale}">')
+    for item in languages:
+        if item["id"] != locale:
+            alt_og = OG_LOCALE_MAP.get(item["id"], item["id"].replace("-", "_"))
+            head_meta.append(f'<meta property="og:locale:alternate" content="{alt_og}">')
+
     if origin:
         alternates = "".join(
             f'<link rel="alternate" hreflang="{item["id"]}" href="{origin}{route(item["id"], page, default_locale)}">'
@@ -151,9 +298,29 @@ def render_page(
         )
         head_meta.append(f'<link rel="canonical" href="{origin}{here}">')
         head_meta.append(alternates)
+        head_meta.append(
+            f'<link rel="alternate" type="text/markdown" href="{origin}/llms.txt" title="LessonFork LLM Context">'
+        )
         head_meta.append(f'<meta property="og:url" content="{origin}{here}">')
         head_meta.append(f'<meta property="og:image" content="{origin}/assets/media/og-cover.jpg">')
+        head_meta.append('<meta property="og:image:width" content="1200">')
+        head_meta.append('<meta property="og:image:height" content="630">')
+        head_meta.append(f'<meta property="og:image:alt" content="{page_title}">')
         head_meta.append(f'<meta name="twitter:image" content="{origin}/assets/media/og-cover.jpg">')
+        head_meta.append(f'<meta name="twitter:image:alt" content="{page_title}">')
+
+    json_ld_block = _build_json_ld(
+        locale=locale,
+        languages=languages,
+        default_locale=default_locale,
+        copy=copy,
+        page=page,
+        origin=origin,
+        app_store_url=app_store_url,
+        support_email=support_email,
+    )
+    if json_ld_block:
+        head_meta.append(json_ld_block)
 
     meta_block = "\n  ".join(head_meta)
     email_link = (
@@ -167,6 +334,7 @@ def render_page(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111216" media="(prefers-color-scheme: dark)">
@@ -254,6 +422,7 @@ def render_not_found(*, origin: str = "") -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>Page Not Found — LessonFork</title>
   <link rel="icon" type="image/png" href="/favicon.png">
