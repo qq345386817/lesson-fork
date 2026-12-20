@@ -1,0 +1,13 @@
+{
+  "default": "en-US",
+  "languages": [
+    { "id": "en-US", "app": "en", "store": "en-US", "name": "English (US)", "short": "EN", "direction": "ltr" },
+    { "id": "fr", "app": "fr", "store": "fr-FR", "name": "Français", "short": "FR", "direction": "ltr" },
+    { "id": "de", "app": "de", "store": "de-DE", "name": "Deutsch", "short": "DE", "direction": "ltr" },
+    { "id": "es-MX", "app": "es-MX", "store": "es-MX", "name": "Español (México)", "short": "ES", "direction": "ltr" },
+    { "id": "zh-Hans", "app": "zh-Hans", "store": "zh-Hans", "name": "简体中文", "short": "简中", "direction": "ltr" },
+    { "id": "zh-Hant", "app": "zh-Hant", "store": "zh-Hant", "name": "繁體中文", "short": "繁中", "direction": "ltr" },
+    { "id": "ja", "app": "ja", "store": "ja", "name": "日本語", "short": "日本語", "direction": "ltr" },
+    { "id": "ko", "app": "ko", "store": "ko", "name": "한국어", "short": "한국어", "direction": "ltr" }
+  ]
+}

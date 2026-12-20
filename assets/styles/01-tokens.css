@@ -1,0 +1,125 @@
+/* LessonFork Web Design System — Warm Paper / Obsidian Slate + Adaptive Light & Dark */
+:root {
+  color-scheme: light dark;
+
+  /* Core semantic palette (Light — Warm Editorial Paper) */
+  --paper: #FAF7F2;
+  --surface: #FFFFFF;
+  --canvas: #F2EDE3;
+  --band-tint: #F4EFE6;
+  --ink: #1D1916;
+  --muted: #5F5750;
+  --accent: #C4552D;
+  --accent-hover: #A54320;
+  --on-accent: #FFFFFF;
+  --accent-wash: rgba(196, 85, 45, 0.11);
+  --emerald: #1F7A4C;
+  --emerald-wash: rgba(31, 122, 76, 0.12);
+  --warn-ink: #9A4A0B;
+  --warn-bg: #FEF1DC;
+
+  /* Hairlines, glass, glows & elevation */
+  --hairline: rgba(29, 25, 22, 0.09);
+  --hairline-strong: rgba(29, 25, 22, 0.17);
+  --glass-bg: rgba(255, 253, 249, 0.80);
+  --glass-border: rgba(29, 25, 22, 0.10);
+  --glow-hero: rgba(196, 85, 45, 0.16);
+  --glow-emerald: rgba(31, 122, 76, 0.12);
+  --shadow-sm: 0 1px 2px rgba(29, 25, 22, 0.05), 0 6px 18px -10px rgba(68, 42, 24, 0.14);
+  --shadow-card: 0 1px 2px rgba(29, 25, 22, 0.04), 0 20px 44px -20px rgba(68, 42, 24, 0.16);
+  --shadow-stage: 0 2px 6px rgba(29, 25, 22, 0.06), 0 32px 72px -26px rgba(56, 32, 16, 0.24);
+  --shadow-pill: 0 2px 8px rgba(29, 25, 22, 0.06), 0 16px 34px -14px rgba(56, 32, 16, 0.18);
+
+  /* Code surface */
+  --code-bg: #F6F2EB;
+  --code-bar: #EDE7DC;
+  --code-ink: #26211D;
+  --code-kw: #B5411D;
+  --code-str: #1C6E45;
+  --code-num: #6B4FA0;
+  --code-cmt: #7C7369;
+
+  /* Layout & radii */
+  --frame-max: 74rem;
+  --gutter: clamp(1rem, 4.2vw, 2.75rem);
+  --header-h: 4.1rem;
+  --r-pill: 999px;
+  --r-stage: 1.75rem;
+  --r-card: 1.25rem;
+  --r-btn: 0.9rem;
+  --r-media: 0.95rem;
+
+  /* Typography — Zero external font requests */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo",
+    "Segoe UI", system-ui, sans-serif;
+  --font-serif: "New York", ui-serif, "Iowan Old Style", "Palatino Linotype",
+    "Songti SC", "Songti TC", "Hiragino Mincho ProN", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111216;
+    --surface: #1A1C23;
+    --canvas: #0C0D10;
+    --band-tint: #15171D;
+    --ink: #F2EFEA;
+    --muted: #B6AFA5;
+    --accent: #EB845E;
+    --accent-hover: #F49E7E;
+    --on-accent: #1A110C;
+    --accent-wash: rgba(235, 132, 94, 0.16);
+    --emerald: #4CC38A;
+    --emerald-wash: rgba(76, 195, 138, 0.14);
+    --warn-ink: #FDB022;
+    --warn-bg: rgba(253, 176, 34, 0.14);
+
+    --hairline: rgba(242, 239, 234, 0.10);
+    --hairline-strong: rgba(242, 239, 234, 0.18);
+    --glass-bg: rgba(22, 24, 30, 0.80);
+    --glass-border: rgba(242, 239, 234, 0.12);
+    --glow-hero: rgba(235, 132, 94, 0.22);
+    --glow-emerald: rgba(76, 195, 138, 0.16);
+    --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 22px -10px rgba(0, 0, 0, 0.56);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 22px 48px -18px rgba(0, 0, 0, 0.60);
+    --shadow-stage: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 34px 76px -24px rgba(0, 0, 0, 0.72);
+    --shadow-pill: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 14px 36px -10px rgba(0, 0, 0, 0.64);
+
+    --code-bg: #13151B;
+    --code-bar: #1D2029;
+    --code-ink: #EAE6DF;
+    --code-kw: #F29A78;
+    --code-str: #6AD29D;
+    --code-num: #B8A4F8;
+    --code-cmt: #8A847D;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --paper: #FFFFFF;
+    --surface: #FFFFFF;
+    --band-tint: #F7F3EC;
+    --accent: #9E3E1C;
+    --accent-hover: #7D2F13;
+    --hairline: rgba(29, 25, 22, 0.24);
+    --hairline-strong: rgba(29, 25, 22, 0.44);
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --paper: #0A0B0E;
+    --surface: #14161C;
+    --band-tint: #101217;
+    --accent: #FFA17D;
+    --accent-hover: #FFC1A8;
+    --hairline: rgba(242, 239, 234, 0.28);
+    --hairline-strong: rgba(242, 239, 234, 0.48);
+  }
+}

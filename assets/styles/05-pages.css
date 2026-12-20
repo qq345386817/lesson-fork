@@ -1,0 +1,244 @@
+/* Inner Pages: Help & Support + Privacy Policy */
+.inner-hero {
+  padding: clamp(2.8rem, 6vw, 4.4rem) 0 2.2rem;
+  border-bottom: 1px solid var(--hairline);
+  background:
+    radial-gradient(ellipse 60% 60% at 25% 15%, var(--glow-hero), transparent 70%),
+    var(--paper);
+}
+
+.inner-hero h1 {
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-weight: 760;
+}
+
+.inner-hero .lead {
+  margin-top: 0.85rem;
+}
+
+.jump-pills {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
+}
+
+.jump-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.inner-body {
+  padding: clamp(2rem, 5vw, 3.5rem) 0;
+}
+
+.help-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.faq {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  font-weight: 650;
+  font-size: 1.02rem;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.22s var(--ease-out);
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.faq-body {
+  padding: 0 1.35rem 1.25rem;
+  color: var(--muted);
+  line-height: 1.68;
+  font-size: 0.96rem;
+}
+
+.policy-card {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  padding: 1.5rem;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.policy-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.policy-card h2 {
+  font-size: 1.2rem;
+}
+
+.policy-card p {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.support-link {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.support-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.privacy-pillars {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.privacy-pillar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.policy {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 72ch;
+}
+
+.policy-section {
+  display: grid;
+  grid-template-columns: 3.1rem 1fr;
+  gap: 1rem;
+  padding: 1.45rem;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.8rem;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.policy-section h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.45rem;
+}
+
+.policy-section p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.policy-section a {
+  color: var(--accent);
+}
+
+.not-found-wrap {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 4rem 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .help-layout {
+    grid-template-columns: 1fr;
+  }
+  .policy-card {
+    position: static;
+  }
+  .privacy-pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .privacy-pillars {
+    grid-template-columns: 1fr;
+  }
+  .policy-section {
+    grid-template-columns: 1fr;
+  }
+}
