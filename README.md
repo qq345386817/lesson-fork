@@ -4,7 +4,8 @@ Official website, help & support center, and privacy policy for **LessonFork** â
 
 ## Features
 
-- **Zero-dependency Python 3 build** (`build.py`) emitting 24 localized pages, `404.html`, `sitemap.xml`, `robots.txt`, `_redirects`, and `_headers` into `dist/`.
+- **Zero-dependency Python 3 build** (`build.py`) emitting 24 localized pages across 8 locales, `404.html`, `xhtml:link` `hreflang` `sitemap.xml`, AI-crawler-friendly `robots.txt`, `/llms.txt` & `/llms-full.txt`, IndexNow verification key file, `_redirects`, and `_headers` into `dist/`.
+- **SEO & GEO metadata** with structured Schema.org JSON-LD (`SoftwareApplication`, `FAQPage`, `WebSite`, `BreadcrumbList`), Apple Smart App Banner (`app-id=6847926320`), and Open Graph cover (`og-cover.jpg`).
 - **System-adaptive Light & Dark mode** (`prefers-color-scheme: light | dark` + `prefers-contrast: more`), including dual-theme `<picture>` product captures for iPhone, iPad, and Mac.
 - **3-mode interactive sandbox**: Step-by-Step Reader vs Raw README, Pyodide temperature simulator, and featured GitHub repo / language pack explorer.
 - **Zero cookies, zero trackers, zero external font CDNs**.
